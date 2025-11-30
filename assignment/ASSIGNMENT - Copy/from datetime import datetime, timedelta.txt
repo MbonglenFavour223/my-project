@@ -1,0 +1,27 @@
+from datetime import datetime, timedelta
+
+class TimeTable:
+    def __init__(self):
+        self.events = []
+    
+    def add_event(self, time, event_name):
+        self.events.append({"time": time, "event": event_name})
+        self.events.sort(key=lambda x: x["time"])
+    
+    def display(self):
+        print("=" * 40)
+        print("TIMETABLE")
+        print("=" * 40)
+        for item in self.events:
+            print(f"{item['time']} - {item['event']}")
+        print("=" * 40)
+
+# Example usage
+timetable = TimeTable()
+timetable.add_event("09:00", "Math Class")
+timetable.add_event("10:00", "Physics Class")
+timetable.add_event("11:00", "Break")
+timetable.add_event("11:15", "Chemistry Class")
+timetable.add_event("12:30", "Lunch")
+
+timetable.display()
